@@ -29,7 +29,7 @@ Links go to the OEIS entries. Theorem names are in the namespace of each folder'
 
 ### A401747 (reflecting companion walk, same author), https://oeis.org/A401747
 - `A401747/Log.lean`, `return_time_log_lower_bound`: n(n+1)/2 ≤ T + (n−1)(⌊log₂(n−1)⌋ + 1), so a(n) ~ n²/2. The page has no lower bound. *Appears new.*
-- `Fold_A399658_A401747/Compare.lean`, `a399658_le_two_mul_a401747`: A399658(n) ≤ 2·A401747(n) for every n; `Fold.lean` and `Converse.lean` show the two walks' sets of short sites correspond under a fold. *Appears new.*
+- `Fold_A399658_A401747/Compare.lean`, `a399658_le_two_mul_a401747`: A399658(n) ≤ 2·A401747(n) for every n; `Fold.lean` and `Converse.lean` show the two walks' sets of short sites correspond under a fold. The sequences' author, Alper Ferudun, tells us he had this inequality in unposted notes from November 2026; this is its first public statement and machine check.
 
 ### A358338 (Vovard 2022), https://oeis.org/A358338
 - `A358338_Envelope/Main.lean`, `not_ceil_sqrt_bound`: the page's empirical bound a(n) ≤ ⌈√(2n)⌉ is **false**; Lean shows a(n) = 10924 for some n ≤ 59,655,813, where ⌈√(2n)⌉ ≤ 10923. (The first failure, n = 59,654,363, was found by computation and is not itself the Lean statement.) *Appears new.*
