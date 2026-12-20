@@ -169,6 +169,7 @@ import OeisProofs.Fold_A399658_A401747.Converse
 import OeisProofs.Fold_A399658_A401747.Equality
 import OeisProofs.Fold_A399658_A401747.Exact2
 import OeisProofs.Fold_A399658_A401747.Fold
+import OeisProofs.Fold_A399658_A401747.Log401
 import OeisProofs.Langton.Ant3
 import OeisProofs.Langton.Basic
 import OeisProofs.Langton.Fast

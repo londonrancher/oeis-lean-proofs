@@ -11,7 +11,7 @@ Licence: Apache License 2.0 (see `LICENSE`), the licence Mathlib uses.
 Requires `elan`. The toolchain is pinned in `lean-toolchain` (`leanprover/lean4:v4.34.1`) and Mathlib is pinned to tag `v4.34.1` (commit in `lake-manifest.json`).
 
     lake exe cache get        # download prebuilt Mathlib
-    lake build                # builds every file listed in OeisProofs.lean (212 modules)
+    lake build                # builds every file listed in OeisProofs.lean (213 modules)
 
 `AXIOMS.txt` lists the `#print axioms` output for every main theorem, from a clean build on 20 Dec 2026.
 
@@ -53,6 +53,7 @@ Results of Alper Ferudun on the two walks (communicated by the author, Dec 2026)
 - `Fold_A399658_A401747/Equality.lean`, `a399658_eq_two_mul_a401747_iff`: for n ≥ 1, A399658(n) = 2·A401747(n) if and only if −1 is a power of 2 modulo 2n+1 (2n+1 in A014657, https://oeis.org/A014657).
 - `Fold_A399658_A401747/Exact2.lean`, `used_iff_bad` and `a401747_exact`: the exact layer formula for A401747, a(n) = Σᵢ |S n i|. Ferudun's equality proof states this formula; the Lean proof of it (the converse "used ⇒ bad" for A401747) is ours.
 - `Fold_A399658_A401747/Cell.lean`, `cell_deficit_eq_min`: an A401747 cell z has as many unused exits as the smaller of the A399658 sites z + 1 and −z; `cell_deficit_log_pred`: hence at most ⌊log₂(n−1)⌋ unused exits per cell for n ≥ 2 (one better than `A401747/Log.lean`).
+- `Fold_A399658_A401747/Log401.lean`, `a401747_log2_ferudun`: A401747(n) ≥ n(n+1)/2 − (n/2)·log₂ n for n ≥ 1 (Ferudun's bound, Section 8 of his revised proofs file; statement and paper proof by the author, Lean proof ours). Via `deficit401_le_zeros` (n(n+1) ≤ 2·a(n) + 2·∑_{s<n} nz s) and `Zs_pow_bound` (2^(2·∑_{s<N} nz s) ≤ N^N).
 
 ### A358338 (Vovard 2022), https://oeis.org/A358338
 - `A358338_Envelope/Main.lean`, `not_ceil_sqrt_bound`: the page's empirical bound a(n) ≤ ⌈√(2n)⌉ is **false**; Lean shows a(n) = 10924 for some n ≤ 59,655,813, where ⌈√(2n)⌉ ≤ 10923. (The first failure, n = 59,654,363, was found by computation and is not itself the Lean statement.) *Appears new.*

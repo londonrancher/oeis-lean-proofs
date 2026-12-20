@@ -621,3 +621,6 @@ OeisProofs/Fold_A399658_A401747/Axioms.lean:13:0: 'OeisFold.bad_mirror' depends 
 OeisProofs/Fold_A399658_A401747/Axioms.lean:14:0: 'OeisFold.a399658_eq_two_mul_a401747_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 OeisProofs/Fold_A399658_A401747/Axioms.lean:15:0: 'OeisFold.cell_deficit_eq_min' depends on axioms: [propext, Classical.choice, Quot.sound]
 OeisProofs/Fold_A399658_A401747/Axioms.lean:16:0: 'OeisFold.cell_deficit_log_pred' depends on axioms: [propext, Classical.choice, Quot.sound]
+OeisFold.deficit401_le_zeros depends on axioms: [propext, Classical.choice, Quot.sound]
+OeisFold.Zs_pow_bound depends on axioms: [propext, Classical.choice, Quot.sound]
+OeisFold.a401747_log2_ferudun depends on axioms: [propext, Classical.choice, Quot.sound]
