@@ -16,7 +16,8 @@ spaceships that never interact. DATA: `a(0..62)`.
   `T`", because a spaceship would move away and prevent eventual periodicity.)
 * `a152389_56`: at generation `a(56) = 246` the row of 56 cells is a period-2 stationary part plus
   4 gliders that never interact (`gliderFacts56`), and it is never eventually periodic. That no
-  earlier generation already has such a form is **not** proved here.
+  earlier generation already has such a form is proved in `OeisProofs/A152389/Least56.lean`
+  (`Life.Rows.A56.a152389_56_least`), for stabilization with spaceships of period 4 (gliders).
 -/
 
 namespace OeisA152389

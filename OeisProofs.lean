@@ -14,6 +14,8 @@ import OeisProofs.A110910.Axioms
 import OeisProofs.A110910.Main
 import OeisProofs.A152389.Axioms
 import OeisProofs.A152389.Main
+import OeisProofs.A152389.Scan56
+import OeisProofs.A152389.Least56
 import OeisProofs.A179409.Axioms
 import OeisProofs.A179409.Main
 import OeisProofs.A179410.Axioms

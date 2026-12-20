@@ -11,7 +11,7 @@ Licence: Apache License 2.0 (see `LICENSE`), the licence Mathlib uses.
 Requires `elan`. The toolchain is pinned in `lean-toolchain` (`leanprover/lean4:v4.34.1`) and Mathlib is pinned to tag `v4.34.1` (commit in `lake-manifest.json`).
 
     lake exe cache get        # download prebuilt Mathlib
-    lake build                # builds every file listed in OeisProofs.lean (272 modules)
+    lake build                # builds every file listed in OeisProofs.lean (274 modules)
 
 `AXIOMS.txt` lists the `#print axioms` output for every main theorem, from a clean build on 20 Dec 2026.
 
@@ -113,7 +113,7 @@ Shared code: `Life/` (B3/S23 on ℤ², periodicity, still lifes and oscillators 
 - A268284 (pentadecathlon), https://oeis.org/A268284: the population follows the listed period-15 pattern for every n, with exact period 15 (`a268284_life`, `penta_period`, `penta_least_period`). Not new.
 - A099733 (final populations of n × n squares), https://oeis.org/A099733: all 28 terms, with exact pre-periods and the comment's classification (`a099733_final`, `static*`, `loop*`, `empty*`), and the comment on n = 29. **Page issue:** the comment lists n = 27 among the squares that reach a static state; in fact the 27 × 27 square ends in an exact period-2 loop with constant population 312 and never becomes static (`loop27`, `not_static27`).
 - A061342 (period of the stationary component for a row of n cells), https://oeis.org/A061342: all 87 terms, including the 9 rows that emit gliders, and the period is well defined (`a061342_exact`, `statPer_unique`, `a061342_gliders`).
-- A152389 (steps for a row of n cells to stabilize), https://oeis.org/A152389: 62 of the 63 terms exactly (`a152389_periodic`); for n = 56 only that the row has stabilized by step 246 (`a152389_56`), not that 246 is least.
+- A152389 (steps for a row of n cells to stabilize), https://oeis.org/A152389: all 63 terms: 62 exactly (`a152389_periodic`), and for n = 56 that the row has stabilized at step 246 (`a152389_56`) and at no earlier step (`Life.Rows.A56.a152389_56_least`, in `A152389/Least56.lean`; the moving parts are taken to be period-4 spaceships, as the gliders here are).
 - A110910 (number of configurations of a row of n cells, 0 = infinitely many), https://oeis.org/A110910: all 66 terms, including a(56) = 0 (`a110910_ncard`, `a110910_56_infinite`).
 - A089520 (steps for an n × n square to die out or cycle, −1 if never), https://oeis.org/A089520: all 63 terms, including −1 at n = 58 and 59, where 8 gliders escape (`a089520_spec`, `a089520_58`, `a089520_59`).
 - A352285 (the same for n × n checkerboards), https://oeis.org/A352285: all 63 terms, including −1 at n = 47, 55 and 59 (`a352285_spec`, `a352285_47`, `a352285_55`, `a352285_59`).
