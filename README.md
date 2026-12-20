@@ -11,7 +11,7 @@ Licence: Apache License 2.0 (see `LICENSE`), the licence Mathlib uses.
 Requires `elan`. The toolchain is pinned in `lean-toolchain` (`leanprover/lean4:v4.34.1`) and Mathlib is pinned to tag `v4.34.1` (commit in `lake-manifest.json`).
 
     lake exe cache get        # download prebuilt Mathlib
-    lake build                # builds every file listed in OeisProofs.lean (213 modules)
+    lake build                # builds every file listed in OeisProofs.lean (272 modules)
 
 `AXIOMS.txt` lists the `#print axioms` output for every main theorem, from a clean build on 20 Dec 2026.
 
@@ -83,6 +83,15 @@ Results of Alper Ferudun on the two walks (communicated by the author, Dec 2026)
 - `A325953/Main.lean`, `a325953_formula`: Wang's formula a(n) = a(n−28) + 4 for n ≥ 93504, sharp (`a325953_sharp`); `a325953_diff_periodic`: first differences are 28-periodic from index 93476 (sharp, `a325953_diff_sharp`). The page's comment says "beginning at generation 93475", which is off by one. First formal proof, as far as we found.
 - Shared ant definitions are in `Langton/`.
 
+### Two ants, four tilings and the R-pentomino (hostile-reviewed, added 20 Dec 2026)
+A search of GitHub, OEIS and the web in December 2026 found no earlier formal proof of these statements. Long transients are checked by Lean's kernel (`decide +kernel`) and highway lemmas cover all later steps.
+- A326352 (two Langton's ants; Sigrist 2019), https://oeis.org/A326352: `a326352_formula` a(n+104) = a(n) + 24 for n ≥ 14373, sharp (`a326352_sharp`); the two highways never interact (shared code `Langton/Two.lean`).
+- A308973 (ant on the truncated square tiling 4.8.8), https://oeis.org/A308973: `a308973_formula` a(n+12) = a(n) + 6 for n ≥ 34, sharp (`a308973_sharp`).
+- A325631 (elongated triangular tiling), https://oeis.org/A325631: `a325631_formula` a(n) = a(n−51) + 11 for n ≥ 1159, sharp (`a325631_sharp`). The page has no program; our tiling model reproduces DATA.
+- A322567 (2-uniform tiling 3.12.12; 3.4.3.12), https://oeis.org/A322567: `a322567_formula` a(n+39) = a(n) + 13 for n > 66285, sharp (`a322567_sharp`); also the page's seven stated onsets 3328, 25256, 66285, 177723, 255119, 354465 and 415327, one representative start each (`onset_formula_*`, `onset_sharp_*`). The page does not say which start gives which onset; the matching is ours.
+- A309064 (snub square tiling), https://oeis.org/A309064: `a309064_formula` a(n+1025) = a(n) + 25 for n > 96420, sharp (`a309064_sharp`).
+- A268857 (R-pentomino in the Game of Life), https://oeis.org/A268857: the population is 116 at every generation from 1103 on, and 1103 is sharp (`a268857_stable`, `a268857_sharp`, `a268857_stable_iff`); all 72 DATA terms (`a268857_values`). Shared code `Life/Fast.lean`.
+
 ### Langton's ant on other grids and tilings (14 sequences)
 Shared code: `Langton/` (square-grid and 3D ants), `Tiling/` (table-driven ants on periodic tilings; `Tiling/Cycle.lean` turns one fast run into a periodicity proof), `A255938/` (the classic ant facing west and its highway, used by A274370; the A255938/A274369 formulas there are reused, not listed as results of this batch). For the three tilings with no program on the page (A322290, A309241, A309293) the tiling is our own geometric construction, pinned by agreement with the whole b-file or DATA. A search of GitHub, OEIS and the web in December 2026 found no earlier formal proof of any of these statements.
 - A322290 (ant on the 2-uniform tiling 4.6.12; 3.4.6.4), https://oeis.org/A322290: `a322290_periodic` a(n+276) = a(n), with 276 the least period (`a322290_least_period`); all 277 b-file terms; the comment on other starts in full: the 60 legal starts have cycle lengths exactly 68, 96, 276, 1320 and 2092 (`starts_complete`, `starts_lengths`, `a322290_all_starts`).
@@ -112,4 +121,4 @@ Shared code: `Life/` (B3/S23 on ℤ², periodicity, still lifes and oscillators 
 - A179412, A179413, A179414 (the same for the second torus pattern), https://oeis.org/A179412, https://oeis.org/A179413, https://oeis.org/A179414: all DATA terms; exact period 132 with mirror symmetry (`periodP12`, `leastP12`, `mirrorP12`); least period 66, the stated means, the lexicographic-rotation comments, and A179412's set of values (`a_range`).
 
 ## What is not here
-Further Lean work (Langton's ants on other tilings, the R-pentomino, and other sequences) exists but is held back until it has been independently reviewed.
+Further Lean work on other sequences exists but is held back until it has been independently reviewed.
