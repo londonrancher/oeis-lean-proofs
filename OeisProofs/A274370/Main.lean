@@ -305,17 +305,16 @@ theorem a102369_complete : a102369 =
   simp [a102358] at this; omega
 
 /-- Our transcription of the DATA of A102369 (29 terms, with four consecutive 8s after
-`92, 92`), as returned by a summarizing web-fetch tool on 19 Dec 2026. The raw page text was not
-read directly, so this list may not be exactly what the page shows. -/
+`92, 92`). Checked against the page text read directly on 20 Dec 2026: it matches. -/
 def a102369_page : List ℕ :=
   [4, 4, 8, 36, 8, 36, 44, 44, 92, 92, 8, 8, 8, 8, 36, 8, 36, 184, 4, 2752, 732, 8, 2016, 596,
     1284, 4, 4, 4, 8]
 
-/-- **A possible extra term in the A102369 DATA (not confirmed).** The true intervals
+/-- **An extra term in the A102369 DATA.** The true intervals
 (`a102369`, 28 terms) differ from the transcribed list `a102369_page` (29 terms); its partial sums
 would put an arrival at time 400, but the ant is not at the origin after 400 moves (it is there
-after 368, 376, 384, 392 and next after 428). This is a statement about the transcription only;
-the page itself should be checked by eye. -/
+after 368, 376, 384, 392 and next after 428). The page DATA (read directly on 20 Dec 2026)
+has four consecutive 8s where the true intervals have three. -/
 theorem a102369_page_wrong : a102369 ≠ a102369_page ∧ (S 400).p ≠ 0 ∧
     (a102369_page.take 14).sum = 400 := by
   refine ⟨by decide, fun h => ?_, by decide⟩
