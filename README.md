@@ -11,11 +11,17 @@ Licence: Apache License 2.0 (see `LICENSE`), the licence Mathlib uses.
 Requires `elan`. The toolchain is pinned in `lean-toolchain` (`leanprover/lean4:v4.34.1`) and Mathlib is pinned to tag `v4.34.1` (commit in `lake-manifest.json`).
 
     lake exe cache get        # download prebuilt Mathlib
-    lake build                # builds every file listed in OeisProofs.lean
+    lake build                # builds every file listed in OeisProofs.lean (212 modules)
 
-`AXIOMS.txt` lists the `#print axioms` output for every main theorem, from a clean build on 19 Dec 2026.
+`AXIOMS.txt` lists the `#print axioms` output for every main theorem, from a clean build on 20 Dec 2026.
 
-Memory: `OeisProofs/A325953/Chunks.lean` peaks at about 9.5 GB; build it alone (`lake build OeisProofs.A325953.Axioms`) on smaller machines. To see the axiom lists, build any `OeisProofs/<folder>/Axioms.lean`.
+Memory and time. `lake build` runs several modules in parallel, and a few modules are large, so on a machine with less than about 32 GB build the heavy ones one at a time first:
+- `OeisProofs/A325953/Chunks.lean` peaks at about 9.5 GB (`lake build OeisProofs.A325953.Chunks`).
+- `OeisProofs/A308563/C1.lean` … `C12.lean` need about 5.5 GB each: `for k in 1 2 3 4 5 6 7 8 9 10 11 12; do lake build OeisProofs.A308563.C$k; done`.
+- `OeisProofs/A399658/AlperComp.lean` takes about 6 minutes and several GB.
+- `OeisProofs/Rows/G72.lean` and `G82.lean`, `OeisProofs/Squares/GS58.lean` and `PerS.lean`, `OeisProofs/A322290/Main.lean` and `OeisProofs/A309293/Main.lean` take 1–3 minutes each (up to about 5 GB).
+
+To see the axiom lists, build any `OeisProofs/<folder>/Axioms.lean`.
 
 ## Results
 
@@ -27,9 +33,26 @@ Links go to the OEIS entries. Theorem names are in the namespace of each folder'
 - `A399658/Local.lean`, `local_conjecture_false`: the author's per-site ("local") conjecture that a site keeps at most 3 unused exits is false; it fails at n = 2^63. *Appears new.*
 - `A399658/Upper.lean`, `A399658/Exact.lean`: upper bounds and an exact layer formula. These make the author's own method explicit; not new.
 
+Results of Alper Ferudun, the sequence's author (communicated by the author, Dec 2026). The statements and the paper proofs are his; ours are the Lean proofs.
+- `A399658/Zeros.lean`, `zeros_of_good` and `return_time_log2_ferudun`: Ferudun's binary-zeros lemma (if the mirrored coordinate r is good, i.e. its exit is unused, at depth i, then r − 1 has at least i + 1 zeros in binary) and his bound a(n) ≥ n² − n·log₂ n + 1 for n ≥ 1. The same count gives `return_time_log2_sharp`: a(n) ≥ n² + n − n·log₂ n + 1/2 for n ≥ 2 (this sharpening, by n − 1/2, is ours).
+- `A399658/AlperLocal.lean`, `exactly_four_unused`, `exactly_four_unused'`, `local_conjecture_false_small`: Ferudun's much smaller failure of the local conjecture. At n = 7949190205 the sites x = 2649730068 and x = −2649730067 each keep **exactly** four unused exits. (`AlperComp.lean` holds the kernel computation.) That it is exactly four, for both sites, is our addition.
+- `A399658/SiteLog.lean`, `site_deficit_log_pred`: Ferudun's per-site bound: for n ≥ 2 no site keeps more than ⌊log₂(n−1)⌋ unused exits (sharper than `site_deficit_log` in `Log.lean`); `site_deficit_log_sharp`: a site with D ≥ 1 unused exits has D ≤ ⌊log₂(n−D)⌋.
+
+Our further results (Michael Archuleta, Dec 2026).
+- `A399658/Reduce.lean`, `deficit_eq` and `conj_iff`: an exact reformulation of the open conjecture a(n) ≥ n² − 5n as a statement about level counts (the good coordinates at levels ≥ 3 must be paid for by the bad ones at levels 0, 1, 2); `conj_of_no_deep`, `conj_of_few_deep`: sufficient conditions. *Appears new.*
+- `A399658/Level1.lean`, `conj_of_level1`: the conjecture holds at n whenever #G₁·⌊log₂ n⌋ ≤ 4n, where G₁ is the set of coordinates good at level 1; `conj_of_cover`: an explicit orbit-covering criterion modulo 2n − 1 that implies it; `a_eq_of_pow_two_mod_pred`: if every residue modulo 2n − 1 is a power of 2, then exactly a(n) = n² − n + #B₀, where B₀ is the set of powers of 2 modulo 2n + 1 in [1, 2n]. *Appears new.* (By computation, not proof: the level-1 condition holds for about 97–99 % of tested n.)
+- `A399658/NearMiss.lean`, `near_miss`: at n = 7949190205, n(n+1) − a(n) ≥ 4.85·n.
+- `A399658/FamNearMiss.lean`: near misses to the constant 5. `deficit_ge_599999_pow249`: at n = 2^249, n(n+1) − a(n) ≥ 5.99999·n, that is a(n) ≤ n² − 4.99999·n; `deficit_ge_59997_pow169` (≥ 5.9997·n at n = 2^169 + 1) and `deficit_ge_5997_pow107` (≥ 5.997·n at n = 2^107 + 1). So if a(n) ≥ n² − c·n holds for all n, then c ≥ 4.99999. This says nothing about the best constant for all sufficiently large n. *Appears new.*
+- By computation, not in Lean: a(7949190205) = 63189624881571546124 (deficit 5.2390·n, so the conjecture holds there); for n ≤ 660,000 the largest (n(n+1) − a(n))/n is 4.3854, at n = 16384. The main conjecture a(n) ≥ n² − 5n remains **open**.
+
 ### A401747 (reflecting companion walk, same author), https://oeis.org/A401747
 - `A401747/Log.lean`, `return_time_log_lower_bound`: n(n+1)/2 ≤ T + (n−1)(⌊log₂(n−1)⌋ + 1), so a(n) ~ n²/2. The page has no lower bound. *Appears new.*
-- `Fold_A399658_A401747/Compare.lean`, `a399658_le_two_mul_a401747`: A399658(n) ≤ 2·A401747(n) for every n; `Fold.lean` and `Converse.lean` show the two walks' sets of short sites correspond under a fold. The sequences' author, Alper Ferudun, tells us he had this inequality in unposted notes from November 2026; this is its first public statement and machine check.
+- `Fold_A399658_A401747/Compare.lean`, `a399658_le_two_mul_a401747`: A399658(n) ≤ 2·A401747(n) for every n; `Fold.lean` and `Converse.lean` show the two walks' sets of short sites correspond under a fold. Alper Ferudun also had this inequality, independently, in unposted notes of November 2026; ours is the Lean proof.
+
+Results of Alper Ferudun on the two walks (communicated by the author, Dec 2026); the statements and paper proofs are his, the Lean proofs ours.
+- `Fold_A399658_A401747/Equality.lean`, `a399658_eq_two_mul_a401747_iff`: for n ≥ 1, A399658(n) = 2·A401747(n) if and only if −1 is a power of 2 modulo 2n+1 (2n+1 in A014657, https://oeis.org/A014657).
+- `Fold_A399658_A401747/Exact2.lean`, `used_iff_bad` and `a401747_exact`: the exact layer formula for A401747, a(n) = Σᵢ |S n i|. Ferudun's equality proof states this formula; the Lean proof of it (the converse "used ⇒ bad" for A401747) is ours.
+- `Fold_A399658_A401747/Cell.lean`, `cell_deficit_eq_min`: an A401747 cell z has as many unused exits as the smaller of the A399658 sites z + 1 and −z; `cell_deficit_log_pred`: hence at most ⌊log₂(n−1)⌋ unused exits per cell for n ≥ 2 (one better than `A401747/Log.lean`).
 
 ### A358338 (Vovard 2022), https://oeis.org/A358338
 - `A358338_Envelope/Main.lean`, `not_ceil_sqrt_bound`: the page's empirical bound a(n) ≤ ⌈√(2n)⌉ is **false**; Lean shows a(n) = 10924 for some n ≤ 59,655,813, where ⌈√(2n)⌉ ≤ 10923. (The first failure, n = 59,654,363, was found by computation and is not itself the Lean statement.) *Appears new.*
@@ -59,5 +82,33 @@ Links go to the OEIS entries. Theorem names are in the namespace of each folder'
 - `A325953/Main.lean`, `a325953_formula`: Wang's formula a(n) = a(n−28) + 4 for n ≥ 93504, sharp (`a325953_sharp`); `a325953_diff_periodic`: first differences are 28-periodic from index 93476 (sharp, `a325953_diff_sharp`). The page's comment says "beginning at generation 93475", which is off by one. First formal proof, as far as we found.
 - Shared ant definitions are in `Langton/`.
 
+### Langton's ant on other grids and tilings (14 sequences)
+Shared code: `Langton/` (square-grid and 3D ants), `Tiling/` (table-driven ants on periodic tilings; `Tiling/Cycle.lean` turns one fast run into a periodicity proof), `A255938/` (the classic ant facing west and its highway, used by A274370; the A255938/A274369 formulas there are reused, not listed as results of this batch). For the three tilings with no program on the page (A322290, A309241, A309293) the tiling is our own geometric construction, pinned by agreement with the whole b-file or DATA. A search of GitHub, OEIS and the web in December 2026 found no earlier formal proof of any of these statements.
+- A322290 (ant on the 2-uniform tiling 4.6.12; 3.4.6.4), https://oeis.org/A322290: `a322290_periodic` a(n+276) = a(n), with 276 the least period (`a322290_least_period`); all 277 b-file terms; the comment on other starts in full: the 60 legal starts have cycle lengths exactly 68, 96, 276, 1320 and 2092 (`starts_complete`, `starts_lengths`, `a322290_all_starts`).
+- A309241 (rhombitrihexagonal tiling 3.4.6.4), https://oeis.org/A309241: a(n+448) = a(n) with least period 448; maximum 33, first at n = 185 (`a309241_periodic`, `a309241_least_period`, `a309241_max`).
+- A309293 (snub trihexagonal tiling), https://oeis.org/A309293: the whole state returns after 28292 steps and not before; the maximum is 174, at n = 8148 (`a309293_return`, `a309293_minimal`, `a309293_max`).
+- A309166 (truncated hexagonal tiling 3.12.12), https://oeis.org/A309166: `a309166_formula` a(n+15) = a(n) + 9 for n > 2019, and it fails at n = 2019 (`a309166_sharp`). The page's bound n > 2034 is true but not sharp (`a309166_formula_page`). The page's recurrence holds from n ≥ 2036, not only from 2051, and fails at 2035 (`a309166_rec`, `a309166_rec_sharp`).
+- A326693, A326694, A326695 (three-colour ant), https://oeis.org/A326693, https://oeis.org/A326694, https://oeis.org/A326695: all three are periodic with period 276, and the whole configuration has least period 276 (`a326693_periodic`, `a326694_periodic`, `a326695_periodic`, `config_period`).
+- A274370 (classic ant, y-coordinate), https://oeis.org/A274370: `a274370_formula` a(n+104) = a(n) − 2 for n > 9974, failing at n = 9974 (`a274370_sharp`). The page's bound n > 9975 is true but not sharp (`a274370_formula_page`).
+- A261990 (colour read by the classic ant), https://oeis.org/A261990: periodic with period 104 from n = 9977, and not from 9976 (`a261990_periodic`, `a261990_sharp`).
+- A102358 (times at which the classic ant is at the origin), https://oeis.org/A102358: the 29 listed times are exactly all of them (`a102358_complete`).
+- A102369 (intervals between those arrivals), https://oeis.org/A102369: `a102369_complete` gives the complete list of intervals between successive arrivals; there are no further arrivals.
+- A325954, A325955 (blue and yellow cells of the 3D ant), https://oeis.org/A325954, https://oeis.org/A325955: a(n) = a(n−28) + 2, respectively + 4, for n ≥ 93504, and both fail at n = 93503 (`a325954_formula`, `a325954_sharp`, `a325955_formula`, `a325955_sharp`).
+- A308563 (times at which the 3D ant is at the origin), https://oeis.org/A308563: the 13 listed times are exactly all of them; the last is 49928 (`a308563_complete`, `a308563_last`).
+
+### Conway's Game of Life (15 sequences)
+Shared code: `Life/` (B3/S23 on ℤ², periodicity, still lifes and oscillators plus escaping gliders), `Rows/` (rows of n cells), `Squares/` (n × n squares and checkerboards), `Torus8/` (the 8 × 8 torus). Each Lean data list was compared with the page DATA. A search of GitHub, OEIS and the web in December 2026 found no earlier formal proof of these statements, except that the pentadecathlon's period has been formalized elsewhere.
+- A268575 (Die hard), https://oeis.org/A268575: all 131 terms, and the population is empty exactly from generation 130 on (`a268575_values`, `run_empty_iff`).
+- A179415, https://oeis.org/A179415: all 70 terms; from generation 65 on the pattern is a still life of 16 cells, and 65 is sharp (`a179415_stable_iff`).
+- A268284 (pentadecathlon), https://oeis.org/A268284: the population follows the listed period-15 pattern for every n, with exact period 15 (`a268284_life`, `penta_period`, `penta_least_period`). Not new.
+- A099733 (final populations of n × n squares), https://oeis.org/A099733: all 28 terms, with exact pre-periods and the comment's classification (`a099733_final`, `static*`, `loop*`, `empty*`), and the comment on n = 29. **Page issue:** the comment lists n = 27 among the squares that reach a static state; in fact the 27 × 27 square ends in an exact period-2 loop with constant population 312 and never becomes static (`loop27`, `not_static27`).
+- A061342 (period of the stationary component for a row of n cells), https://oeis.org/A061342: all 87 terms, including the 9 rows that emit gliders, and the period is well defined (`a061342_exact`, `statPer_unique`, `a061342_gliders`).
+- A152389 (steps for a row of n cells to stabilize), https://oeis.org/A152389: 62 of the 63 terms exactly (`a152389_periodic`); for n = 56 only that the row has stabilized by step 246 (`a152389_56`), not that 246 is least.
+- A110910 (number of configurations of a row of n cells, 0 = infinitely many), https://oeis.org/A110910: all 66 terms, including a(56) = 0 (`a110910_ncard`, `a110910_56_infinite`).
+- A089520 (steps for an n × n square to die out or cycle, −1 if never), https://oeis.org/A089520: all 63 terms, including −1 at n = 58 and 59, where 8 gliders escape (`a089520_spec`, `a089520_58`, `a089520_59`).
+- A352285 (the same for n × n checkerboards), https://oeis.org/A352285: all 63 terms, including −1 at n = 47, 55 and 59 (`a352285_spec`, `a352285_47`, `a352285_55`, `a352285_59`).
+- A179409, A179410, A179411 (alive cells, columns and rows on the 8 × 8 torus), https://oeis.org/A179409, https://oeis.org/A179410, https://oeis.org/A179411: all DATA terms; the pattern has exact period 48 and its second half mirrors the first (`periodP9`, `leastP9`, `mirrorP9`); each sequence has least period 24 and the stated mean (`a_period`, `a_least`, `a_sum`); for A179409 also the lexicographic-rotation comment and that all terms are even (`a_lex`, `a_even`).
+- A179412, A179413, A179414 (the same for the second torus pattern), https://oeis.org/A179412, https://oeis.org/A179413, https://oeis.org/A179414: all DATA terms; exact period 132 with mirror symmetry (`periodP12`, `leastP12`, `mirrorP12`); least period 66, the stated means, the lexicographic-rotation comments, and A179412's set of values (`a_range`).
+
 ## What is not here
-Further Lean work on Langton's-ant variants, ants on other tilings and Game of Life patterns exists but is held back until it has been independently reviewed.
+Further Lean work (Langton's ants on other tilings, the R-pentomino, and other sequences) exists but is held back until it has been independently reviewed.
