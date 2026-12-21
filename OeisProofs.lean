@@ -209,6 +209,7 @@ import OeisProofs.A399658.Local
 import OeisProofs.A399658.LocalComp
 import OeisProofs.A399658.Log
 import OeisProofs.A399658.Main
+import OeisProofs.A399658.PrimePowFam
 import OeisProofs.A399658.NearMiss
 import OeisProofs.A399658.Reduce
 import OeisProofs.A399658.Sat
