@@ -11,6 +11,7 @@ import OeisProofs.A399658.NearMiss
 import OeisProofs.A399658.SiteLog
 import OeisProofs.A399658.FamNearMiss
 import OeisProofs.A399658.Level1
+import OeisProofs.A399658.ThreeFam
 
 #print axioms OeisA399658.return_time_quadratic_lower_bound
 #print axioms OeisA399658.return_time_sqrt_lower_bound
@@ -54,3 +55,5 @@ import OeisProofs.A399658.Level1
 #print axioms OeisA399658.a_eq_of_good1_empty
 #print axioms OeisA399658.a_eq_of_pow_two_mod_pred
 #print axioms OeisA399658.conj_of_pow_two_mod_pred
+#print axioms OeisA399658.conj_of_two_mul_sub_one_eq_three_pow
+#print axioms OeisA399658.conj_three_pow_family
