@@ -92,8 +92,82 @@ theorem a_ge_bad0_sub (n T : ℕ) (h : a n = some T) :
   have h4 : n * (n + 1) = n * n + n := by ring
   omega
 
+/-- Powers of two only depend on the exponent modulo a period. -/
+theorem two_pow_mod_period (m : ℤ) (L k : ℕ) (hL : (2 : ℤ) ^ L ≡ 1 [ZMOD m]) :
+    (2 : ℤ) ^ k ≡ 2 ^ (k % L) [ZMOD m] := by
+  conv_lhs => rw [← Nat.div_add_mod k L, pow_add, pow_mul]
+  simpa using (hL.pow (k / L)).mul_right (2 ^ (k % L))
+
+/-- **Counting bound at level 1.** If `2 ^ LN ≡ 1 (mod 2n + 1)` and `2 ^ LM ≡ 1 (mod 2n - 1)` with `LN, LM > 0`,
+at most `LN * LM` coordinates are bad at level 1. -/
+theorem bad1_card_le (n LN LM : ℕ) (hLN : 0 < LN) (hLM : 0 < LM)
+    (hN : (2 : ℤ) ^ LN ≡ 1 [ZMOD (2 * (n : ℤ) + 1)])
+    (hM : (2 : ℤ) ^ LM ≡ 1 [ZMOD (2 * (n : ℤ) - 1)]) :
+    (badSet n 1).card ≤ LN * LM := by
+  classical
+  let g : ℕ × ℕ → ℤ := fun p =>
+    (2 ^ p.2 * ((2 : ℤ) ^ p.1 % (2 * (n : ℤ) + 1) - 1)) % (2 * (n : ℤ) - 1) + 1
+  have hsub : badSet n 1 ⊆ (Finset.range LN ×ˢ Finset.range LM).image g := by
+    intro R hR
+    rw [mem_badSet] at hR
+    obtain ⟨⟨h1, h2⟩, hb⟩ := hR
+    push_cast at h1 h2
+    rw [bad_succ_iff] at hb
+    obtain ⟨j, b, hb1, hb2, hb0, hj⟩ := hb
+    rw [bad_zero_iff] at hb0
+    obtain ⟨k, hk⟩ := hb0
+    push_cast at hb1 hb2 hj
+    rw [show (2 * (n : ℤ) + 1 - 2) = 2 * (n : ℤ) - 1 by ring] at hj
+    have hk' := hk.trans (two_pow_mod_period _ LN k hN)
+    have hbe : b = (2 : ℤ) ^ (k % LN) % (2 * (n : ℤ) + 1) := by
+      have := hk'
+      unfold Int.ModEq at this
+      rw [← this]
+      exact (Int.emod_eq_of_lt (by omega) (by omega)).symm
+    have hj' : R - 1 ≡ 2 ^ (j % LM) * (b - 1) [ZMOD (2 * (n : ℤ) - 1)] :=
+      hj.trans ((two_pow_mod_period _ LM j hM).mul_right _)
+    have hRe : R - 1 = (2 ^ (j % LM) * (b - 1)) % (2 * (n : ℤ) - 1) := by
+      unfold Int.ModEq at hj'
+      rw [← hj']
+      exact (Int.emod_eq_of_lt (by omega) (by omega)).symm
+    rw [Finset.mem_image]
+    refine ⟨(k % LN, j % LM), ?_, ?_⟩
+    · rw [Finset.mem_product, Finset.mem_range, Finset.mem_range]
+      exact ⟨Nat.mod_lt _ hLN, Nat.mod_lt _ hLM⟩
+    · show (2 ^ (j % LM) * ((2 : ℤ) ^ (k % LN) % (2 * (n : ℤ) + 1) - 1)) % (2 * (n : ℤ) - 1) + 1 = R
+      rw [← hbe, ← hRe]; ring
+  calc (badSet n 1).card ≤ ((Finset.range LN ×ˢ Finset.range LM).image g).card :=
+        Finset.card_le_card hsub
+    _ ≤ (Finset.range LN ×ˢ Finset.range LM).card := Finset.card_image_le
+    _ = LN * LM := by rw [Finset.card_product, Finset.card_range, Finset.card_range]
+
+/-- **Converse to the level-1 test.** All but `LN * LM` of the `2n - 2` coordinates are good at
+level 1. So the level-1 test `#goodSet n 1 · log₂ n ≤ 4 n` can only pass when the product of the
+orders of `2` modulo `2n + 1` and `2n - 1` is about `2n` or more. -/
+theorem good1_card_ge (n LN LM : ℕ) (hn : 1 ≤ n) (hLN : 0 < LN) (hLM : 0 < LM)
+    (hN : (2 : ℤ) ^ LN ≡ 1 [ZMOD (2 * (n : ℤ) + 1)])
+    (hM : (2 : ℤ) ^ LM ≡ 1 [ZMOD (2 * (n : ℤ) - 1)]) :
+    2 * n - 2 ≤ (goodSet n 1).card + LN * LM := by
+  have h1 := good_add_bad n 1 hn
+  have h2 := bad1_card_le n LN LM hLN hLM hN hM
+  omega
+
+/-- If the level-1 test passes at `n`, then `(2n - 2) · log₂ n ≤ 4n + LN · LM · log₂ n`. -/
+theorem order_product_of_level1 (n LN LM : ℕ) (hn : 1 ≤ n) (hLN : 0 < LN) (hLM : 0 < LM)
+    (hN : (2 : ℤ) ^ LN ≡ 1 [ZMOD (2 * (n : ℤ) + 1)])
+    (hM : (2 : ℤ) ^ LM ≡ 1 [ZMOD (2 * (n : ℤ) - 1)])
+    (hG : (goodSet n 1).card * Nat.log 2 n ≤ 4 * n) :
+    (2 * n - 2) * Nat.log 2 n ≤ 4 * n + LN * LM * Nat.log 2 n := by
+  have h := Nat.mul_le_mul_right (Nat.log 2 n) (good1_card_ge n LN LM hn hLN hLM hN hM)
+  rw [add_mul] at h
+  omega
+
 end OeisA399658
+
 
 #print axioms OeisA399658.conj_of_coset_hits
 #print axioms OeisA399658.a_le_bad0
 #print axioms OeisA399658.a_ge_bad0_sub
+#print axioms OeisA399658.bad1_card_le
+#print axioms OeisA399658.good1_card_ge
+#print axioms OeisA399658.order_product_of_level1

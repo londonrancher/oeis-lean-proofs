@@ -71,3 +71,6 @@ import OeisProofs.A399658.Level1Coset
 #print axioms OeisA399658.conj_of_coset_hits
 #print axioms OeisA399658.a_le_bad0
 #print axioms OeisA399658.a_ge_bad0_sub
+#print axioms OeisA399658.bad1_card_le
+#print axioms OeisA399658.good1_card_ge
+#print axioms OeisA399658.order_product_of_level1
