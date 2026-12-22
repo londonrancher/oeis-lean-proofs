@@ -205,6 +205,7 @@ import OeisProofs.A399658.Defs
 import OeisProofs.A399658.Exact
 import OeisProofs.A399658.FamNearMiss
 import OeisProofs.A399658.Level1
+import OeisProofs.A399658.Level1Coset
 import OeisProofs.A399658.Local
 import OeisProofs.A399658.LocalComp
 import OeisProofs.A399658.Log
