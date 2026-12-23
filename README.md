@@ -61,6 +61,12 @@ Results of Alper Ferudun on the two walks (communicated by the author, Dec 2026)
 - `Fold_A399658_A401747/Cell.lean`, `cell_deficit_eq_min`: an A401747 cell z has as many unused exits as the smaller of the A399658 sites z + 1 and −z; `cell_deficit_log_pred`: hence at most ⌊log₂(n−1)⌋ unused exits per cell for n ≥ 2 (one better than `A401747/Log.lean`).
 - `Fold_A399658_A401747/Log401.lean`, `a401747_log2_ferudun`: A401747(n) ≥ n(n+1)/2 − (n/2)·log₂ n for n ≥ 1 (Ferudun's bound, Section 8 of his revised proofs file; statement and paper proof by the author, Lean proof ours). Via `deficit401_le_zeros` (n(n+1) ≤ 2·a(n) + 2·∑_{s<n} nz s) and `Zs_pow_bound` (2^(2·∑_{s<N} nz s) ≤ N^N).
 
+### A401496 (labeled Riordan graphs whose complement is also Riordan; Mwafise 2026), https://oeis.org/A401496
+- `A401496/Main.lean`, `A401496_a_odd`, `A401496_a_even`: the page's conjectured closed forms a(2k+1) = (3·8^k + 4)/7 and a(2k) = (10·8^(k-1) + 4)/7 hold for all k, stated for graphs on Fin n exactly as in the OEIS definition (A401493). *Appears new* (no pending OEIS draft on 23 Dec 2026).
+- `A401496_rec`: the conjectured recurrence a(n) = 8·a(n-2) - 4 for n ≥ 3.
+- `A401496_diff`, `A401496_sum`: the conjectured a(n+1) - a(n) = 2^floor(3(n-1)/2) and a(n) = 1 + Σ_{k=1..n-1} 2^floor(3(k-1)/2). (The g.f. and the A113836 form follow from these on paper; not formalized.)
+- `char_good`: the structure behind it. With g(0) = 1 and f = t·b, the complement is Riordan iff b(0) = 1 and either t^(n-2) divides b - 1, or b - 1 has exact order m < n - 2 and 1/(1-t) + g has a nonzero coefficient below 2m + 4 - n.
+
 ### A402341 (central coefficients of (1 + x + … + x^15)^n; Hussain 2026), https://oeis.org/A402341
 Credit: the page's conjecture, and the same law for every 2^m, were proved first by Wang Cheng Wei, who also has a Lean 4 proof (https://github.com/david0041887/OeisProofs, `OeisProofs/A402341/Basic.lean`; proposed on the OEIS page 17 Dec 2026). Ours was found independently on 23 Dec 2026, before we knew of that work, and is a second proof.
 - `A402341/Main.lean`, `A402341_conjecture`: for even n, the 2-adic valuation of the central coefficient equals the binary digit sum of 15n/2. Not new.
