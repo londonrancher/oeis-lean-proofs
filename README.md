@@ -86,7 +86,7 @@ Credit: the page's conjecture, and the same law for every 2^m, were proved first
 - `A340488_Sigrist/Main.lean`, `sigrist_general`: Sigrist's periodicity conjecture for every k, with the periods he listed (`sigrist_k2` … `sigrist_k6`).
 - `A336190/Main.lean`, `zeros_eq_A336190`: the zeros of A340488 sit exactly at A336190; also the conjectured formula on the A336190 page (`A336190_formula`) and the recurrence on the A336033 page (`A336033_fractal`).
 - `A340500/Main.lean`, `sigrist_A340500`: Sigrist's conjecture that every term of A340488 fits inside the bits of its running maximum.
-- Credit: the public "Left to Solve" effort (https://github.com/lefttosolve2/open-math-agents) proved a different conjecture on A340488 and the identity y = A336033 used here, and remarked the A336190 formula informally. The other statements here *appear new* as proofs.
+- Credit: ckpxgfnksd-max [posted informal proofs](https://github.com/lefttosolve2/open-math-agents/pull/193808#issuecomment-7510773953) of the Hutchinson, Sloane, periodicity and zero-position conjectures and the A336190 formula on 8 Dec 2026. Squee451 [first proved](https://github.com/lefttosolve2/open-math-agents/pull/33992) y = A336033 in Lean. The Lean proofs of the other statements here *appear new*.
 
 ### A329981 (Sigrist 2019), https://oeis.org/A329981
 - `A329981/Main.lean`, `zeroPos_second_diff_periodic`: the page's conjecture holds: the second differences of the zero positions are 6-periodic (0, 4, −4, 6, −2, 2) from the third zero on; `zeroPos_second_diff_not_periodic_two` shows that start is sharp; also a closed form and `infinitely_often`. *Appears new.*
