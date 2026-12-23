@@ -224,6 +224,8 @@ import OeisProofs.A401747.Caps
 import OeisProofs.A401747.Defs
 import OeisProofs.A401747.Log
 import OeisProofs.A401747.Used
+import OeisProofs.A402341.Axioms
+import OeisProofs.A402341.Main
 import OeisProofs.Fold_A399658_A401747.Axioms
 import OeisProofs.Fold_A399658_A401747.Cell
 import OeisProofs.Fold_A399658_A401747.Compare

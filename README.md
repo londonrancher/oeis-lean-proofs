@@ -11,7 +11,7 @@ Licence: Apache License 2.0 (see `LICENSE`), the licence Mathlib uses.
 Requires `elan`. The toolchain is pinned in `lean-toolchain` (`leanprover/lean4:v4.34.1`) and Mathlib is pinned to tag `v4.34.1` (commit in `lake-manifest.json`).
 
     lake exe cache get        # download prebuilt Mathlib
-    lake build                # builds every file listed in OeisProofs.lean (277 modules)
+    lake build                # builds every file listed in OeisProofs.lean (279 modules)
 
 `AXIOMS.txt` lists the `#print axioms` output for every main theorem, from a clean build on 20 Dec 2026.
 
@@ -57,6 +57,10 @@ Results of Alper Ferudun on the two walks (communicated by the author, Dec 2026)
 - `Fold_A399658_A401747/Exact2.lean`, `used_iff_bad` and `a401747_exact`: the exact layer formula for A401747, a(n) = Σᵢ |S n i|. Ferudun's equality proof states this formula; the Lean proof of it (the converse "used ⇒ bad" for A401747) is ours.
 - `Fold_A399658_A401747/Cell.lean`, `cell_deficit_eq_min`: an A401747 cell z has as many unused exits as the smaller of the A399658 sites z + 1 and −z; `cell_deficit_log_pred`: hence at most ⌊log₂(n−1)⌋ unused exits per cell for n ≥ 2 (one better than `A401747/Log.lean`).
 - `Fold_A399658_A401747/Log401.lean`, `a401747_log2_ferudun`: A401747(n) ≥ n(n+1)/2 − (n/2)·log₂ n for n ≥ 1 (Ferudun's bound, Section 8 of his revised proofs file; statement and paper proof by the author, Lean proof ours). Via `deficit401_le_zeros` (n(n+1) ≤ 2·a(n) + 2·∑_{s<n} nz s) and `Zs_pow_bound` (2^(2·∑_{s<N} nz s) ≤ N^N).
+
+### A402341 (central coefficients of (1 + x + … + x^15)^n; Hussain 2026), https://oeis.org/A402341
+- `A402341/Main.lean`, `A402341_conjecture`: the page's conjecture holds: for even n, the 2-adic valuation of the central coefficient equals the binary digit sum of 15n/2. The conjecture is on the page of Sajid Khan Hussain's sequence; the proof and its formalization are ours. *Appears new.*
+- `padicVal_central`: the same law for (1 + x + … + x^(2^m − 1))^n, every m and every even n (digit sum of (2^m − 1)n/2); `padicVal_central_prod`: more generally for ∏ (1 + x^(2^i))^(2rᵢ), i < m, with digit sum of ∑ rᵢ·2^i. *Appears new.*
 
 ### A358338 (Vovard 2022), https://oeis.org/A358338
 - `A358338_Envelope/Main.lean`, `not_ceil_sqrt_bound`: the page's empirical bound a(n) ≤ ⌈√(2n)⌉ is **false**; Lean shows a(n) = 10924 for some n ≤ 59,655,813, where ⌈√(2n)⌉ ≤ 10923. (The first failure, n = 59,654,363, was found by computation and is not itself the Lean statement.) *Appears new.*

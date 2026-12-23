@@ -689,3 +689,6 @@ OeisProofs/A322567/Axioms.lean:18:0: 'OeisA322567.onset_formula_6_1' depends on 
 OeisProofs/A322567/Axioms.lean:19:0: 'OeisA322567.onset_sharp_6_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 OeisProofs/A322567/Axioms.lean:20:0: 'OeisA322567.onset_formula_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
 OeisProofs/A322567/Axioms.lean:21:0: 'OeisA322567.onset_sharp_1_1' depends on axioms: [propext, Classical.choice, Quot.sound]
+OeisProofs/A402341/Axioms.lean:3:0: 'A402341.padicVal_central_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+OeisProofs/A402341/Axioms.lean:4:0: 'A402341.padicVal_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+OeisProofs/A402341/Axioms.lean:5:0: 'A402341.A402341_conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
