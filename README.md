@@ -59,8 +59,10 @@ Results of Alper Ferudun on the two walks (communicated by the author, Dec 2026)
 - `Fold_A399658_A401747/Log401.lean`, `a401747_log2_ferudun`: A401747(n) ≥ n(n+1)/2 − (n/2)·log₂ n for n ≥ 1 (Ferudun's bound, Section 8 of his revised proofs file; statement and paper proof by the author, Lean proof ours). Via `deficit401_le_zeros` (n(n+1) ≤ 2·a(n) + 2·∑_{s<n} nz s) and `Zs_pow_bound` (2^(2·∑_{s<N} nz s) ≤ N^N).
 
 ### A402341 (central coefficients of (1 + x + … + x^15)^n; Hussain 2026), https://oeis.org/A402341
-- `A402341/Main.lean`, `A402341_conjecture`: the page's conjecture holds: for even n, the 2-adic valuation of the central coefficient equals the binary digit sum of 15n/2. The conjecture is on the page of Sajid Khan Hussain's sequence; the proof and its formalization are ours. *Appears new.*
-- `padicVal_central`: the same law for (1 + x + … + x^(2^m − 1))^n, every m and every even n (digit sum of (2^m − 1)n/2); `padicVal_central_prod`: more generally for ∏ (1 + x^(2^i))^(2rᵢ), i < m, with digit sum of ∑ rᵢ·2^i. *Appears new.*
+Credit: the page's conjecture, and the same law for every 2^m, were proved first by Wang Cheng Wei, who also has a Lean 4 proof (https://github.com/david0041887/OeisProofs, `OeisProofs/A402341/Basic.lean`; proposed on the OEIS page 17 Dec 2026). Ours was found independently on 23 Dec 2026, before we knew of that work, and is a second proof.
+- `A402341/Main.lean`, `A402341_conjecture`: for even n, the 2-adic valuation of the central coefficient equals the binary digit sum of 15n/2. Not new.
+- `padicVal_central`: the same law for (1 + x + … + x^(2^m − 1))^n, every m and every even n (digit sum of (2^m − 1)n/2). Not new.
+- `padicVal_central_prod`: a more general form for ∏ (1 + x^(2^i))^(2rᵢ), i < m, with digit sum of ∑ rᵢ·2^i. Not stated in Wang's file.
 
 ### A358338 (Vovard 2022), https://oeis.org/A358338
 - `A358338_Envelope/Main.lean`, `not_ceil_sqrt_bound`: the page's empirical bound a(n) ≤ ⌈√(2n)⌉ is **false**; Lean shows a(n) = 10924 for some n ≤ 59,655,813, where ⌈√(2n)⌉ ≤ 10923. (The first failure, n = 59,654,363, was found by computation and is not itself the Lean statement.) *Appears new.*

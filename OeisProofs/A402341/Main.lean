@@ -8,7 +8,9 @@ is the binary digit sum of `15 n / 2` (conjectured in OEIS A402341, Nov 2026).
 We prove it with `16` replaced by any `2^m`, and more generally for
 `∏ (1 + x^(2^i))^(2 r_i)`.
 
-Proof: Michael Archuleta.
+The conjecture and the `2^m` case were first proved by Wang Cheng Wei (Dec 2026,
+https://github.com/david0041887/OeisProofs). This is an independent second proof by
+Michael Archuleta; the product form is not stated there.
 -/
 
 open Polynomial
