@@ -15,6 +15,8 @@ import OeisProofs.A399658.ThreeFam
 import OeisProofs.A399658.PrimePowFam
 import OeisProofs.A399658.MoreFam
 import OeisProofs.A399658.Level1Coset
+import OeisProofs.A399658.Barrier
+import OeisProofs.A399658.OrderQuadratic
 
 #print axioms OeisA399658.return_time_quadratic_lower_bound
 #print axioms OeisA399658.return_time_sqrt_lower_bound
@@ -74,3 +76,8 @@ import OeisProofs.A399658.Level1Coset
 #print axioms OeisA399658.bad1_card_le
 #print axioms OeisA399658.good1_card_ge
 #print axioms OeisA399658.order_product_of_level1
+#print axioms OeisA399658.order_bound_of_conj_at
+#print axioms OeisA399658.order_bound_of_conj
+#print axioms OeisA399658.card_smallPairs_le
+#print axioms OeisA399658.order_ge_quadratic
+#print axioms OeisA399658.order_product_ge_quartic
