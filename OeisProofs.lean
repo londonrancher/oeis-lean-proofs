@@ -199,12 +199,14 @@ import OeisProofs.A358338_Observations.Obs
 import OeisProofs.A358338_Observations.Odd
 import OeisProofs.A399658.AlperComp
 import OeisProofs.A399658.AlperLocal
+import OeisProofs.A399658.Barrier
 import OeisProofs.A399658.Axioms
 import OeisProofs.A399658.Caps
 import OeisProofs.A399658.Defs
 import OeisProofs.A399658.Exact
 import OeisProofs.A399658.FamNearMiss
 import OeisProofs.A399658.Level1
+import OeisProofs.A399658.Level1Coset
 import OeisProofs.A399658.Local
 import OeisProofs.A399658.LocalComp
 import OeisProofs.A399658.Log
@@ -212,6 +214,7 @@ import OeisProofs.A399658.Main
 import OeisProofs.A399658.MoreFam
 import OeisProofs.A399658.PrimePowFam
 import OeisProofs.A399658.NearMiss
+import OeisProofs.A399658.OrderQuadratic
 import OeisProofs.A399658.Reduce
 import OeisProofs.A399658.Sat
 import OeisProofs.A399658.SiteLog
